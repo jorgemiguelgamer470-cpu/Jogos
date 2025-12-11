@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <link rel="stylesheet" href="cobra.css" />
+    <title>Jogo da Cobrinha</title>
+  </head>
+
+  <body>
+    <h1>Jogo da Cobrão</h1>
+
+    <div id="game-container">
+      <div id="timers-container">
+        <div id="poison-timer" class="hidden p1-timer">P1: 0.0s</div>
+        <div id="poison-timer-p2" class="hidden p2-timer">P2: 0.0s</div>
+      </div>
+      <canvas id="gameCanvas" width="600" height="600"></canvas>
+    </div>
+
+    <div id="ui-panel">
+      <div class="score-board">Pontos: <span id="score">0</span></div>
+      <div class="score-board">Melhor: <span id="highScore">0</span></div>
+      <button id="startBtn">Iniciar</button>
+      <button id="pauseBtn" disabled>Pausar</button>
+      <button id="resetBtn">Reiniciar</button>
+      <button id="modeBtn">Modo: Versus</button>
+    </div>
+    <script src="sounds.js"></script>
+    <script src="cobra.js"></script>
+  </body>
+</html>

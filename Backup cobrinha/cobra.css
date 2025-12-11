@@ -1,0 +1,349 @@
+body {
+  background-color: #051937;
+  /* Cor de fundo azul escuro */
+  color: #d6e4ff;
+  /* Cor do texto azul claro */
+  font-family: "Segoe UI", Tahoma, Geneva, Verdana, sans-serif;
+  /* Fonte do texto */
+  display: flex;
+  /* Define layout flexível */
+  flex-direction: column;
+  /* Organiza itens em coluna (vertical) */
+  align-items: center;
+  /* Centraliza itens horizontalmente */
+  justify-content: center;
+  /* Centraliza itens verticalmente */
+  height: 100vh;
+  /* Altura total da tela */
+  margin: 0;
+  /* Remove margens padrão */
+}
+
+h1 {
+  margin-bottom: 10px;
+  /* Espaço abaixo do título */
+  text-shadow: 0 0 10px #00d4ff;
+  /* Efeito de brilho no texto */
+}
+
+#game-container {
+  position: relative;
+  /* Posicionamento relativo para elementos filhos */
+  box-shadow: 0 0 20px rgba(0, 0, 0, 0.5);
+  /* Sombra ao redor do container */
+  border: 4px solid #2a5298;
+  /* Borda azul sólida */
+  border-radius: 8px;
+  /* Cantos arredondados */
+  background-color: #000c1f;
+  /* Cor de fundo do jogo */
+}
+
+canvas {
+  display: block;
+  /* Remove espaços extras abaixo do canvas */
+}
+
+#ui-panel {
+  margin-top: 15px;
+  /* Espaço acima do painel de controle */
+  display: flex;
+  /* Layout flexível */
+  gap: 15px;
+  /* Espaço entre os botões */
+  align-items: center;
+  /* Centraliza verticalmente */
+}
+
+.score-board {
+  font-size: 1.2rem;
+  /* Tamanho da fonte */
+  font-weight: bold;
+  /* Texto em negrito */
+  background: #162c52;
+  /* Fundo do placar */
+  padding: 10px 20px;
+  /* Espaçamento interno */
+  border-radius: 5px;
+  /* Cantos arredondados */
+  border: 1px solid #2e4a7d;
+  /* Borda sutil */
+}
+
+button {
+  background: linear-gradient(135deg, #1e3c72 0%, #2a5298 100%);
+  /* Gradiente de fundo */
+  color: white;
+  /* Cor do texto */
+  border: none;
+  /* Sem borda */
+  padding: 10px 20px;
+  /* Espaçamento interno */
+  font-size: 1rem;
+  /* Tamanho da fonte */
+  cursor: pointer;
+  /* Cursor de mão ao passar o mouse */
+  border-radius: 5px;
+  /* Cantos arredondados */
+  transition: transform 0.1s, box-shadow 0.2s;
+  /* Suaviza animações */
+  font-weight: bold;
+  /* Texto em negrito */
+}
+
+button:hover {
+  transform: translateY(-2px);
+  /* Move o botão levemente para cima */
+  box-shadow: 0 4px 10px rgba(0, 212, 255, 0.3);
+  /* Sombra brilhante ao passar o mouse */
+  background: linear-gradient(135deg, #2a5298 0%, #1e3c72 100%);
+  /* Inverte gradiente */
+}
+
+button:active {
+  transform: translateY(0);
+  /* Volta a posição original ao clicar */
+}
+
+button:disabled {
+  background: #333;
+  /* Fundo cinza para desabilitado */
+  color: #777;
+  /* Texto cinza escuro */
+  cursor: not-allowed;
+  /* Cursor de bloqueio */
+  transform: none;
+  /* Remove movimento */
+  box-shadow: none;
+  /* Remove sombra */
+}
+
+/* Shake Animation */
+@keyframes shake {
+  0% {
+    transform: translate(1px, 1px) rotate(0deg);
+  }
+  10% {
+    transform: translate(-1px, -2px) rotate(-1deg);
+  }
+  20% {
+    transform: translate(-3px, 0px) rotate(1deg);
+  }
+  30% {
+    transform: translate(3px, 2px) rotate(0deg);
+  }
+  40% {
+    transform: translate(1px, -1px) rotate(1deg);
+  }
+  50% {
+    transform: translate(-1px, 2px) rotate(-1deg);
+  }
+  60% {
+    transform: translate(-3px, 1px) rotate(0deg);
+  }
+  70% {
+    transform: translate(3px, 1px) rotate(-1deg);
+  }
+  80% {
+    transform: translate(-1px, -1px) rotate(1deg);
+  }
+  90% {
+    transform: translate(1px, 2px) rotate(0deg);
+  }
+  100% {
+    transform: translate(1px, -2px) rotate(-1deg);
+  }
+}
+
+.shake {
+  animation: shake 0.5s;
+  animation-iteration-count: 1;
+}
+
+/* --- EFEITOS DE VENENO (Refatorado para P1, P2 e Ambos) --- */
+
+/* P1: Ciano/Verde (Original) */
+.poisoned-p1 {
+  border-color: #39ff14 !important;
+  box-shadow: 0 0 60px 20px rgba(57, 255, 20, 0.6),
+    inset 0 0 40px rgba(57, 255, 20, 0.3) !important;
+}
+
+/* P2: Vermelho */
+.poisoned-p2 {
+  border-color: #ff3333 !important;
+  box-shadow: 0 0 60px 20px rgba(255, 51, 51, 0.6),
+    inset 0 0 40px rgba(255, 51, 51, 0.3) !important;
+}
+
+/* AMBOS: Split (Verde Esquerda / Vermelho Direita) */
+.poisoned-p1.poisoned-p2 {
+  border-image: linear-gradient(to right, #39ff14, #ff3333) 1;
+  box-shadow: -30px 0 60px 20px rgba(57, 255, 20, 0.6),
+    30px 0 60px 20px rgba(255, 51, 51, 0.6),
+    inset 20px 0 40px rgba(57, 255, 20, 0.3),
+    inset -20px 0 40px rgba(255, 51, 51, 0.3) !important;
+}
+
+/* --- PSEUDO-ELEMENTOS (Fumaça e Vinheta) --- */
+/* Base para ambos */
+.poisoned-p1::before,
+.poisoned-p2::before,
+.poisoned-p1::after,
+.poisoned-p2::after {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  border-radius: 8px;
+}
+
+.poisoned-p1::before,
+.poisoned-p2::before {
+  z-index: 99;
+  opacity: 0.7;
+  filter: blur(20px);
+  animation: smokeMove 4s ease-in-out infinite alternate;
+}
+.poisoned-p1::after,
+.poisoned-p2::after {
+  z-index: 100;
+  animation: poisonWave 2s linear infinite;
+}
+
+/* SMOKE COLORS */
+/* P1 Smoke (Verde) */
+.poisoned-p1:not(.poisoned-p2)::before {
+  background: radial-gradient(
+      circle at 30% 30%,
+      rgba(0, 255, 0, 0.3) 0%,
+      transparent 60%
+    ),
+    radial-gradient(
+      circle at 70% 70%,
+      rgba(50, 255, 50, 0.3) 0%,
+      transparent 60%
+    );
+}
+/* P2 Smoke (Vermelho) */
+.poisoned-p2:not(.poisoned-p1)::before {
+  background: radial-gradient(
+      circle at 30% 30%,
+      rgba(255, 0, 0, 0.3) 0%,
+      transparent 60%
+    ),
+    radial-gradient(
+      circle at 70% 70%,
+      rgba(255, 50, 50, 0.3) 0%,
+      transparent 60%
+    );
+}
+/* Both Smoke (Split) */
+.poisoned-p1.poisoned-p2::before {
+  background: radial-gradient(
+      circle at 25% 50%,
+      rgba(0, 255, 0, 0.3) 0%,
+      transparent 50%
+    ),
+    radial-gradient(circle at 75% 50%, rgba(255, 0, 0, 0.3) 0%, transparent 50%);
+}
+
+/* VIGNETTE COLORS */
+/* P1 Vignette */
+.poisoned-p1:not(.poisoned-p2)::after {
+  background: radial-gradient(circle, transparent 30%, rgba(0, 20, 0, 0.9) 100%),
+    repeating-linear-gradient(
+      180deg,
+      transparent,
+      transparent 15px,
+      rgba(0, 255, 0, 0.15) 30px,
+      transparent 60px
+    );
+  background-size: 100% 100%, 100% 200%;
+}
+/* P2 Vignette */
+.poisoned-p2:not(.poisoned-p1)::after {
+  background: radial-gradient(circle, transparent 30%, rgba(20, 0, 0, 0.9) 100%),
+    repeating-linear-gradient(
+      180deg,
+      transparent,
+      transparent 15px,
+      rgba(255, 0, 0, 0.15) 30px,
+      transparent 60px
+    );
+  background-size: 100% 100%, 100% 200%;
+}
+/* Both Vignette */
+.poisoned-p1.poisoned-p2::after {
+  background: linear-gradient(
+      90deg,
+      rgba(0, 255, 0, 0.1) 0%,
+      transparent 40%,
+      transparent 60%,
+      rgba(255, 0, 0, 0.1) 100%
+    ),
+    repeating-linear-gradient(
+      180deg,
+      transparent,
+      transparent 15px,
+      rgba(255, 255, 255, 0.05) 30px,
+      transparent 60px
+    );
+  background-size: 100% 100%, 100% 200%;
+}
+
+@keyframes smokeMove {
+  0% {
+    background-position: 0% 0%;
+  }
+  100% {
+    background-position: 100% 100%;
+  }
+}
+
+@keyframes poisonWave {
+  0% {
+    background-position: center top, center 0%;
+  }
+  100% {
+    background-position: center top, center 100%;
+  }
+}
+
+/* --- TIMERS --- */
+#timers-container {
+  position: absolute;
+  top: 10px;
+  left: 50%;
+  transform: translateX(-50%);
+  display: flex;
+  gap: 20px;
+  z-index: 101;
+  pointer-events: none;
+}
+
+.p1-timer,
+.p2-timer {
+  font-size: 1.8rem;
+  font-weight: bold;
+  padding: 5px 15px;
+  border-radius: 20px;
+  background: rgba(0, 0, 0, 0.5);
+  text-shadow: 0 0 10px currentColor;
+}
+
+.p1-timer {
+  color: #39ff14;
+  box-shadow: 0 0 5px #39ff14;
+}
+.p2-timer {
+  color: #ff3333;
+  box-shadow: 0 0 5px #ff3333;
+}
+
+.hidden {
+  display: none !important;
+}
